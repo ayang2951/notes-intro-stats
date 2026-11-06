@@ -119,6 +119,7 @@ F_{X,Y}(x, y)
 f_{X,Y}(s, t) \, \mathrm dt \, \mathrm ds.
 $$
 
+<a id="proposition:joint-cdf-properties"></a>
 <div class="callout proposition">
 <div class="label">Proposition: Properties of a Joint CDF</div>
 
@@ -443,6 +444,7 @@ How do we interpret covariance? From the definition, we're weighting the product
 
 The covariance has a few important properties.
 
+<a id="proposition:covariance-properties"></a>
 <div class="callout proposition">
 <div class="label">Proposition: Properties of Covariance</div>
 

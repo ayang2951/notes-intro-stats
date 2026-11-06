@@ -1,11 +1,13 @@
 "use strict";
 
 const ORDERED_NOTES = [
+  { file: "exercise-bank.md", title: "Exercises", sectionNumber: 7 },
+  { file: "week6.md", title: "Week 6: Estimation", sectionNumber: 6 },
   { file: "week5.md", title: "Week 5: Joint Distributions", sectionNumber: 5 },
   { file: "week4.md", title: "Week 4: Continuous Distributions", sectionNumber: 4 },
   { file: "week3.md", title: "Week 3: Probability & Random Variables", sectionNumber: 3 },
   { file: "week2.md", title: "Week 2: Sets & Probability", sectionNumber: 2 },
-  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1 }
+  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1 },
 ];
 
 const CALLOUT_TYPES = [
