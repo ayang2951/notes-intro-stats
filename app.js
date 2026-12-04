@@ -1,13 +1,15 @@
 "use strict";
 
 const ORDERED_NOTES = [
-  { file: "exercise-bank.md", title: "Exercises", sectionNumber: 7 },
-  { file: "week6.md", title: "Week 6: Estimation", sectionNumber: 6 },
-  { file: "week5.md", title: "Week 5: Joint Distributions", sectionNumber: 5 },
-  { file: "week4.md", title: "Week 4: Continuous Distributions", sectionNumber: 4 },
-  { file: "week3.md", title: "Week 3: Probability & Random Variables", sectionNumber: 3 },
-  { file: "week2.md", title: "Week 2: Sets & Probability", sectionNumber: 2 },
-  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1 },
+  // Keep existing bookmark URLs stable when a new week moves earlier in the list.
+  // { file: "exercise-bank.md", title: "Exercises", sectionNumber: 7, autoIdSection: 1 },
+  { file: "week7.md", title: "Week 7: Uncertainty & Confidence", sectionNumber: 7, autoIdSection: 7 },
+  { file: "week6.md", title: "Week 6: Estimation", sectionNumber: 6, autoIdSection: 2 },
+  { file: "week5.md", title: "Week 5: Joint Distributions", sectionNumber: 5, autoIdSection: 3 },
+  { file: "week4.md", title: "Week 4: Continuous Distributions", sectionNumber: 4, autoIdSection: 4 },
+  { file: "week3.md", title: "Week 3: Probability & Random Variables", sectionNumber: 3, autoIdSection: 5 },
+  { file: "week2.md", title: "Week 2: Sets & Probability", sectionNumber: 2, autoIdSection: 6 },
+  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1, autoIdSection: 7 },
 ];
 
 const CALLOUT_TYPES = [
@@ -252,7 +254,7 @@ function sectionMarkup(note, index, body) {
   }
 
   return [
-    `<section id="sec-${sectionNumber}" class="note-section" data-sec="${sectionNumber}" data-auto-id-section="${index + 1}" data-file="${escapeHtml(note.file)}">`,
+    `<section id="sec-${sectionNumber}" class="note-section" data-sec="${sectionNumber}" data-auto-id-section="${note.autoIdSection ?? (index + 1)}" data-file="${escapeHtml(note.file)}">`,
     `<h1>${escapeHtml(note.title)}</h1>`,
     body,
     "</section>"
