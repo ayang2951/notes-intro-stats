@@ -114,11 +114,17 @@ It is going to be larger. Because there's more uncertainty and $S$ varies across
 <div class="callout remark">
 <div class="label">Remark: Degrees of Freedom</div>
 
-When we estimate the population mean with $\bar X$, we have $n$ independent pieces of information at our disposal in the form of an iid sample. However, when we estimate the sample variance, the formula is
+When we estimate the population mean with $\bar X$, we have $n$ independent pieces of information at our disposal in the form of an iid sample. However, when we estimate the variance, the formula is
 
-$$S^2 = \frac{1}{n-1}\sum_{i = 1}^n(x_i - \bar x_n)^2,$$
+$$s^2 = \frac{1}{n-1}\sum_{i = 1}^n(x_i - \bar x_n)^2,$$
 
-which notably uses the quantity $\bar x_n$. The sample mean is already an estimated quantity. Knowing the sample mean implies that, if we can see $n - 1$ of the datapoints, the last datapoint is already completely determined (because we can multiply $\bar x_n$ by $n$ and subtract off the $n - 1$ other datapoints). Therefore, knowing and using the sample mean implies that the $n$ pieces of information in the sample are no longer independent. This is what describes the notion of "losing" a degree of freedom.
+which notably uses the quantity $\bar x_n$. The sample mean is already an estimated quantity. Knowing the sample mean implies that, if we can see $n - 1$ of the datapoints, the last datapoint is already completely determined by the linear constraint
+
+$$
+\sum_{i = 1}^n X_i = n \bar X_n.
+$$
+
+Therefore, knowing and using the sample mean means that we don't have $n$ pieces of "independent information" to use for estimating the sample variance, as we've already "used something up" to estimate $\bar X$. This is what describes the notion of "losing" a degree of freedom.
 
 The mathematical mechanics of degrees of freedom use the $\chi^2$ distribution, but this is complicated and probably unnecessary to introduce at an undergraduate level.
 
@@ -157,11 +163,11 @@ Suppose that, for whatever reason, we are unwilling to use the central limit the
 
 Suppose I have the entire true population and I allow you to repeatedly take samples of size $n$. How can you use this to estimate the sampling distribution of an estimator that has sample size $n$?
 
-Recall that the sampling distribution is defined as the distribution of the estimator with a sample size of $n$. If I repeatedly take samples of size $n$, compute the estimate for that sample, and plot a histogram of those values, I should get something that approximates the true sampling distribution. Hence, if I did have access to the true population and were able to genuinely repeatedly sample from it, what I would do to estimate the true sampling distribution is to sample many many times, compute the estimate, and plot the histogram of the estimates over the repeated samplings.
+Recall that the sampling distribution is defined as the distribution of the estimator with a sample size of $n$. If I repeatedly take samples of size $n$, compute the estimate for that sample, and plot a histogram of those values, I should get something that approximates the true sampling distribution. Hence, if I did have access to the true population and were able to genuinely repeatedly sample from it, what I would do to estimate the true sampling distribution is to sample many, many times, compute the estimate, and plot the histogram of the estimates over the repeated samplings.
 
 The problem is, we *don't* have the true population&mdash;all we have is the sample we've already collected.
 
-The phrase "pull yourself up by the bootstraps" is famously describing something physically impossible. The term "bootstrapping" in uncertainty quantification is referring to this: we are going to try pulling ourselves up by the boostraps, where the straps in question are the sample we actually have. 
+The phrase "pull yourself up by the bootstraps" is famously describing something physically impossible. The term "bootstrapping" in uncertainty quantification is referring to this: we are going to try pulling ourselves up by the bootstraps, where the straps in question are the sample we actually have. 
 
 The (possibly unreasonable) assumption comes in here: we're going to assume that our sample is a good stand-in for the true population. After making this assumption, the key is to resample from our fictitious population *with replacement*. 
 
@@ -194,7 +200,7 @@ Let's ask ourselves a few key questions.
 
 **What are the roles of $n$ and $B$?** We need to resample with sample size $n$ because our original estimate is computed with a sample size of $n$. Recall that the sampling distribution depends on $n$ (for example, it is often the case that, the larger $n$ is, the smaller the standard deviation of the sampling distribution is). It's important for us to use the same $n$ to estimate the sampling distribution. What does $B$ do then? Increasing $B$ makes our estimate of the true sampling distribution, assuming our original sample is a reasonable stand-in for the true population, better and better. It does *not* increase or decrease the estimated standard error of my estimator the way changing $n$ could. It simply allows us to get a better estimate of the standard error. Usually, we don't need an egregious number of resamples to get a pretty good estimate of the true sampling distribution&mdash;the barrier often lies with whether the initial assumption is reasonable.
 
-**For what estimators can we use bootstrapping?** For pretty much any estimator you want, you can use boostrapping. The estimator can be very different from a sample mean: it can be a sample median, a sample quantile, the absolute value of the third largest datapoint, etc. The principle is that, for a given estimator, we want to estimate the sampling distribution, and using this estimated sampling distribution, construct a confidence interval. The principle applies regardless of what your estimator looks like, under a few assumptions.
+**For what estimators can we use bootstrapping?** For pretty much any estimator you want, you can use bootstrapping. The estimator can be very different from a sample mean: it can be a sample median, a sample quantile, etc. The principle is that, for a given estimator, we want to estimate the sampling distribution, and, using this estimated sampling distribution, construct a confidence interval. The principle applies regardless of what your estimator looks like, under a few assumptions.
 
 
 ### Where is the Randomness?
@@ -211,7 +217,7 @@ No. The interval $[1.42, 3.38]$ is a real interval with two real endpoints, so e
 
 ## Hypothesis Testing
 
-How can we use statistics in a practical way to judge a claim? One such framework is *hypothesis testing*. We set up a hypothesis, collect data, and ask ourselves whether the data support the hypothesis or not. Specifically, we do this not by asking "How likely is my hypothesis to be true?", as my hypothesis is either true or not true and does not involve probability, but rather "How likely am I to see the data that I gathered *if* the hypothesis were true?"
+How can we use statistics in a practical way to judge a claim? One such framework is *hypothesis testing*. We set up a hypothesis, collect data, and ask ourselves whether the data support the hypothesis or not. Specifically, we do this not by asking "How likely is my hypothesis to be true?", as my hypothesis is either true or not true and does not involve probability, but rather "How likely am I to see the patterns that I see in data that I gathered *if* the hypothesis were true?"
 
 <div class="callout definition">
 <div class="label">Definition: Hypotheses, Test Statistic, and $p$-Value</div>
@@ -341,7 +347,7 @@ The ***power*** at $\mu_1$ is $1-\beta(\mu_1)$, the probability that we reject $
 
 </div>
 
-If the truth is that the two trains are equally likely to arrive at 59th first and we see 12 or more C train wins, we'd be committing a type I error. If the truth is that the C train is faster and we see 11 or fewer C train winas, we'd be committing a type II error.
+If the truth is that the two trains are equally likely to arrive at 59th first and we see 12 or more C train wins, we'd be committing a type I error. If the truth is that the C train is faster and we see 11 or fewer C train wins, we'd be committing a type II error.
 
 
 ### Power and Tradeoffs
