@@ -2,7 +2,6 @@
 
 const WEEKLY_NOTES = [
   // Weeks 2–6 keep their original bookmark IDs, independent of the display order.
-  { file: "exercise-bank.md", title: "Exercises", sectionNumber: exerciseSection, autoIdSection: exerciseSection },
   { file: "week8.md", title: "Week 8: Regression", sectionNumber: 8, autoIdSection: 8 },
   { file: "week7.md", title: "Week 7: Uncertainty & Confidence", sectionNumber: 7, autoIdSection: 7 },
   { file: "week6.md", title: "Week 6: Estimation", sectionNumber: 6, autoIdSection: 2 },
