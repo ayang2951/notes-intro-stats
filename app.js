@@ -1,8 +1,8 @@
 "use strict";
 
-const ORDERED_NOTES = [
-  // Keep existing bookmark URLs stable when a new week moves earlier in the list.
-  { file: "exercise-bank.md", title: "Exercises", sectionNumber: 9, autoIdSection: 1 },
+const WEEKLY_NOTES = [
+  // Weeks 2–6 keep their original bookmark IDs, independent of the display order.
+  { file: "exercise-bank.md", title: "Exercises", sectionNumber: exerciseSection, autoIdSection: exerciseSection },
   { file: "week8.md", title: "Week 8: Regression", sectionNumber: 8, autoIdSection: 8 },
   { file: "week7.md", title: "Week 7: Uncertainty & Confidence", sectionNumber: 7, autoIdSection: 7 },
   { file: "week6.md", title: "Week 6: Estimation", sectionNumber: 6, autoIdSection: 2 },
@@ -10,7 +10,13 @@ const ORDERED_NOTES = [
   { file: "week4.md", title: "Week 4: Continuous Distributions", sectionNumber: 4, autoIdSection: 4 },
   { file: "week3.md", title: "Week 3: Probability & Random Variables", sectionNumber: 3, autoIdSection: 5 },
   { file: "week2.md", title: "Week 2: Sets & Probability", sectionNumber: 2, autoIdSection: 6 },
-  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1, autoIdSection: 7 },
+  { file: "week1.md", title: "Week 1: Working with Data", sectionNumber: 1, autoIdSection: 1 },
+];
+
+const exerciseSection = Math.max(...WEEKLY_NOTES.map(note => note.sectionNumber)) + 1;
+const ORDERED_NOTES = [
+  { file: "exercise-bank.md", title: "Exercises", sectionNumber: exerciseSection, autoIdSection: exerciseSection },
+  ...WEEKLY_NOTES
 ];
 
 const CALLOUT_TYPES = [
@@ -1138,6 +1144,8 @@ function headingNumber(heading, counters) {
   if (heading.tagName === "H2") {
     counters.h2 += 1;
     counters.h3 = 0;
+    // The exercise bank already labels its headings "Section 8", "Section 9", etc.
+    if (/^Section\s+\d+\s*:/i.test(heading.textContent.trim())) return "";
     return `${counters.h1}.${counters.h2} `;
   }
 
