@@ -3191,7 +3191,7 @@ For discrete variables, must $p_{Y\mid X}(y\mid x)\geq p_{X,Y}(x,y)$ whenever $p
 <summary>Solution</summary>
 <div class="collapsible__content">
 
-The discrete inequality holds because the joint probability is divided by $p_X(x)$, a number in $(0,1]$.
+Yes, because the joint probability is divided by $p_X(x)$, a number in $(0,1]$.
 
 </div>
 </details>
