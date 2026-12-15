@@ -1,6 +1,6 @@
 <div class="solution-visibility" data-show-solutions="true"></div>
 
-## Section 1: Sets
+<!-- ## Section 1: Sets
 
 <details class="collapsible">
 <summary>Exercises</summary>
@@ -2226,7 +2226,7 @@ If the second pair is possible, determine what it implies about $X$.
 </details>
 
 </div>
-</details>
+</details> -->
 
 ## Section 8: Joint Distributions
 
